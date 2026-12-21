@@ -868,6 +868,9 @@ Deferred work is recorded rather than omitted.
 | `docs/evidence-bundle-format.md` | On-disk layout and versioning of the evidence zip |
 | `docs/indexer-recovery.md` | Detecting ledger gaps and re-ingesting a bounded range into the durable log |
 | `docs/indexer-consistency.md` | Comparing projections with live contract state after an outage |
+| `docs/observability.md` | Shared structured logs, health shape and how to read them across services |
+| `docs/metrics.md` | What each operator counter means |
+| `docs/observability-fields.md` | Log line fields, levels and redaction |
 | `docs/runbooks/index.md` | Operator runbooks: first deployment, key rotation, cursor recovery, missed transitions, sealer outage, reviewer backlog, testnet reset, incident template |
 | `docs/runbooks/first-deployment.md` | Standing contracts, schema, funded accounts, and doctors on a new environment |
 | `docs/runbooks/key-rotation.md` | Manual rotation of sealer and clock secrets |

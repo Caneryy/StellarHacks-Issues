@@ -3,8 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Helpers shared by the long lived backend services",
+  "description": "Structured logs, health reports, counters and configuration doctors shared by the long lived backend services",
   "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
     "./doctor": {
       "types": "./src/doctor/index.ts",
       "default": "./src/doctor/index.ts"
