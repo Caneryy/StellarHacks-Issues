@@ -51,6 +51,9 @@ The role tests need `backend/.env.local`, copied from `backend/.env.example`.
 They create real users in the project and delete them again; everything they
 touch cascades away with the user.
 
+Backups, the restore runbook and the quarterly drill are in
+`docs/backup-and-restore.md` and `docs/restore-drill-checklist.md`.
+
 ## Configuration doctor
 
 Before starting a service, check that its environment, network passphrase, RPC

@@ -8,7 +8,8 @@
     "start": "tsx src/index.ts",
     "doctor": "tsx src/doctor.ts",
     "check": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "drill": "tsx src/drill/main.ts"
   },
   "dependencies": {
     "@stelhacks/sdk": "file:../../sdk",
