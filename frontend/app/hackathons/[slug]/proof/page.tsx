@@ -15,6 +15,7 @@ import {
 } from "../../../../lib/fallback";
 import { addressOf, explain, labelOf } from "../../../../lib/surplus";
 import { titleOf } from "../../../../lib/words";
+import { OfflineCopy } from "./offline-copy";
 import { BundleDownload } from "./bundle-download";
 import { AuditCheckpoint } from "./audit-checkpoint";
 
@@ -82,6 +83,8 @@ export default async function Proof({ params }: PageProps<"/hackathons/[slug]/pr
             Back to the hackathon
           </Link>
         </p>
+
+        <OfflineCopy key={slug} slug={slug} />
 
         <div className="mt-10 grid gap-6">
           <AuditCheckpoint contract={contract} />
