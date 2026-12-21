@@ -68,6 +68,14 @@ export interface Track {
   criteria: Criterion[];
   prizes: Prize[];
   noAwardAllowed: boolean;
+  /**
+   * What the track is about, in the event's authoritative language.
+   *
+   * Never sent to the contract: the constitution has no field for it and gains
+   * none. It is committed to through `metadata_hash`, which `lib/content.ts`
+   * computes over it and the other authoritative text.
+   */
+  description?: string;
 }
 
 /**

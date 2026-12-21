@@ -13,6 +13,18 @@
 
 export * as merkle from "./merkle.js";
 export {
+  CONTENT_DOMAIN,
+  CONTENT_LANGUAGES,
+  canonicalContent,
+  hashContent,
+  isContentLanguage,
+  resolveText,
+  type ContentLanguage,
+  type ContentVersion,
+  type LocalizedContent,
+  type ResolvedText,
+} from "./content.js";
+export {
   encode,
   hashConstitution,
   hashSubmissionMetadata,

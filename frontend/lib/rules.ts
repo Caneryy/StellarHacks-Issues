@@ -81,6 +81,15 @@ export interface Rules {
    * contracts have no upgrade path, so an old event stays old forever.
    */
   version: number;
+  /**
+   * The digest of the authoritative-language text, as hex, or null when the
+   * document carries none.
+   *
+   * Zeroes are what events locked before content was hashed carry, and they
+   * read as null too: there is nothing to compare the page's text against.
+   * See `lib/content.ts` for what it covers and what it leaves out.
+   */
+  metadataHash: string | null;
   prizeAsset: string | null;
   /** Every tier added up, which is what a reader means by "the prize". */
   total: bigint;
@@ -285,6 +294,7 @@ function shape(raw: Record<string, unknown>): Rules {
 
   return {
     version: Number(raw["version"] ?? 0),
+    metadataHash: digestOf(raw["metadata_hash"]),
     prizeAsset: typeof raw["prize_asset"] === "string" ? raw["prize_asset"] : null,
     total: tiers.reduce((sum, tier) => sum + tier.amount, BigInt(0)),
     tiers,
@@ -580,4 +590,15 @@ export function windowsOf(rules: Rules, now = Math.floor(Date.now() / 1000)): Wi
   }
 
   return windows;
+}
+
+/** A thirty two byte digest as hex, or null when it is absent or all zeroes. */
+function digestOf(value: unknown): string | null {
+  if (!(value instanceof Uint8Array) || value.length !== 32) {
+    return null;
+  }
+
+  const text = Array.from(value, (byte) => byte.toString(16).padStart(2, "0")).join("");
+
+  return /^0+$/.test(text) ? null : text;
 }

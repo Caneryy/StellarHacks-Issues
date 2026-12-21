@@ -604,6 +604,47 @@ or left out.
 
 ---
 
+## 28. One language of an event's words is authoritative, and only it is hashed
+
+**The gap was** PRD open decision 5: the interface is bilingual, and the text an
+organizer writes (description, rules, what each track is about) had one
+language. Two languages of the same promise raise a question a hash has to
+answer: if they disagree, which one did the organizer commit to.
+
+**Decided.** Each event declares one authoritative language, `en` or `tr`, before
+the lock. The constitution's existing `metadata_hash` is the hash of that
+language's text and nothing else: `sdk/src/content.ts` defines the bytes
+(`stelhacks.v1.content`, then the language code, description, rules and the
+non empty track descriptions in a fixed order, NFC and `\n` normalised). A
+translation is any other language's version of the same fields. It is stored
+beside the event, shown with a visible label, and never read by the hash, so one
+can be added or corrected after the lock without looking like tampering.
+
+**The constitution format does not change.** `metadata_hash` was always in the
+document and the create form sent thirty two zeroes for it. Nothing about the
+XDR layout moved, so `CONSTITUTION_VERSION` stays at 7 and every digest in
+`fixtures/constitution.*` is byte for byte what it was; `cargo test interop`
+proves it. Events locked earlier carry zeroes, which the page reads as "no
+digest of the text" and says so. The content recipe is versioned on its own
+domain tag, `stelhacks.v1.content`, and is pinned by
+`fixtures/content-metadata.json` and `.sha256`, which both the SDK and the
+frontend suites must reach.
+
+**Reading.** `?lang=` on the event page chooses a language. A translation with
+text is used where there is one. Where it is blank the authoritative text stands
+in, marked, per field rather than per event. An unknown language shows the
+authoritative text. The page always states which language is authoritative and
+whether the text it shows still matches the locked digest.
+
+**What this is not.** Translating the structured rules (they are numbers and
+symbols the contract decides on), or preventing edits to the authoritative text
+after the lock. Those edits are possible, as they always were for the
+description, and the page reports that the text no longer matches the digest in
+the rules. The declared language itself is refused a change in the database once
+the event leaves Draft.
+
+---
+
 ## Still open
 
 - Team structure: maximum size, who sets the in team prize shares, whether one
