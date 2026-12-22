@@ -26,3 +26,9 @@ Append-only log of issues worked in this fork.
 - Branch: `feat/dorahacks-import`
 - Maps a DoraHacks hackathon/BUIDL export onto the shared archive shape, with tracks, bounties and public handles.
 - Imported records stay labelled as imported and not on-chain; recorded fixtures cover the mapping and the claim check.
+
+## #54 — Import: Devpost project import adapter
+
+- Branch: `feat/devpost-import`
+- Imports a public Devpost gallery or export onto read-only archive pages labelled as imported and not on chain.
+- Re-running the job updates rows keyed by source id; builders claim an entry after a verified GitHub login matches a published handle.
