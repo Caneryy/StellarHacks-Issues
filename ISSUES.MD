@@ -13,3 +13,9 @@ Append-only log of issues worked in this fork.
 - Branch: `feat/project-showcase`
 - Adds a filterable showcase for closed public hackathons, click-to-load demo videos, Open Graph share cards and an embeddable no-script widget.
 - Only fields the gallery already shows are read; nothing is requested from a video host before play.
+
+## #54 — Import: Devpost project import adapter
+
+- Branch: `feat/devpost-import`
+- Imports a public Devpost gallery or export onto read-only archive pages labelled as imported and not on chain.
+- Re-running the job updates rows keyed by source id; builders claim an entry after a verified GitHub login matches a published handle.
