@@ -1,14 +1,16 @@
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
 import { describe, expect, it } from "vitest";
 
-import { decideClaim } from "./claim.ts";
-import { verifiedGithubLogin } from "./github.ts";
+import { decideClaim } from "./claim";
+import { parseDoraHacks } from "./dorahacks";
+import { verifiedGithubLogin } from "./github";
 
-const members = [
-  { handle: "ada", github: "ada-lovelace" },
-  { handle: "lin", github: "lin-archive" },
-];
+const fixtures = join(dirname(fileURLToPath(import.meta.url)), "fixtures");
 
-describe("claiming an imported entry", () => {
+describe("claiming an imported DoraHacks entry", () => {
   it("reads the GitHub login from the session identity, not from a typed profile field", () => {
     expect(
       verifiedGithubLogin({
@@ -24,6 +26,11 @@ describe("claiming an imported entry", () => {
   });
 
   it("lets a builder claim after the linked GitHub account matches a published handle", () => {
+    const archive = parseDoraHacks({
+      sourceUrl: "https://dorahacks.io/hackathon/stellar-meridian",
+      body: readFileSync(join(fixtures, "hackathon.json"), "utf8"),
+    });
+    const members = archive.projects[0]!.members;
     const decision = decideClaim({
       signedIn: true,
       verifiedGithub: "Ada-Lovelace",
@@ -42,7 +49,7 @@ describe("claiming an imported entry", () => {
       decideClaim({
         signedIn: true,
         verifiedGithub: null,
-        members,
+        members: [{ handle: "ada", github: "ada-lovelace" }],
       }),
     ).toEqual({ ok: false, reason: "unverified-github" });
   });
@@ -52,7 +59,7 @@ describe("claiming an imported entry", () => {
       decideClaim({
         signedIn: true,
         verifiedGithub: "someone-else",
-        members,
+        members: [{ handle: "ada", github: "ada-lovelace" }],
       }),
     ).toEqual({ ok: false, reason: "no-match" });
   });

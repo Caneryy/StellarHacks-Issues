@@ -11,6 +11,9 @@ import { providerName } from "../../../lib/import/present";
 import { flagOf, placeOf } from "../../../lib/countries";
 import { ReportButton } from "../../components/report-button";
 import { profileReportTarget } from "../../../lib/profile";
+import { hasJudgeTrackRecord } from "../../../lib/judge-record";
+import { judgeTrackRecordForProfile } from "../../../lib/judge-record-server";
+import { JudgeRecordPanel } from "./judge-record";
 
 /**
  * Somebody, at an address you can send to a person.
@@ -55,8 +58,10 @@ export default async function PublicProfile({ params }: PageProps<"/u/[username]
   const mine = me !== null && me.id === profile.id;
   const claimed = mine ? await claimsForProfile(profile.id) : [];
 
-  const name = nameOf(profile, null);
+  const name = nameOf(profile, null, { public: true });
   const place = placeOf(profile.country, profile.city);
+  const judgeHistory = await judgeTrackRecordForProfile(profile.id);
+  const showJudgeRecord = hasJudgeTrackRecord(judgeHistory.record);
 
   return (
     <main className="flex-1">
@@ -119,14 +124,21 @@ export default async function PublicProfile({ params }: PageProps<"/u/[username]
       </section>
 
       <Measure wide className="py-14">
-        {/* One card, because there is one thing down here: the part of this
-            page nobody typed. Everything else is above the rule, where it
-            belongs, beside the person it is about. */}
-        {mine && (
-          <Panel title="Hackathons entered">
-            <Joined />
-          </Panel>
-        )}
+        <div className="grid gap-8">
+          {showJudgeRecord && (
+            <JudgeRecordPanel record={judgeHistory.record} addresses={judgeHistory.addresses} />
+          )}
+
+          {/* Own-only for now: the chain approved an address, and until a wallet
+              is linked the product will not invent which account it belongs to.
+              The judge panel above is different — it only appears when a link
+              already proved the join. */}
+          {mine && (
+            <Panel title="Hackathons entered">
+              <Joined />
+            </Panel>
+          )}
+        </div>
 
         {mine && claimed.length > 0 && (
           <div className="mt-6">

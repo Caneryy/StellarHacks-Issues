@@ -1,12 +1,12 @@
-import type { ArchiveMember } from "./archive.ts";
-import { githubLogin, sameGithub } from "./github.ts";
+import type { ArchiveMember } from "./archive";
+import { githubLogin, sameGithub } from "./github";
 
 /**
  * Whether a signed-in builder may attach their profile to an imported entry.
  *
  * The match is the GitHub login the session proved, against a GitHub login the
  * source published for a member of that project. A handle that is not a GitHub
- * login cannot be claimed this way: Devpost usernames are not GitHub accounts,
+ * login cannot be claimed this way: Devpost and DoraHacks usernames are not GitHub accounts,
  * and treating them as such would let the wrong person take the entry.
  */
 

@@ -1,4 +1,4 @@
-import type { ArchiveHackathon, ArchiveProject, ImportProvider } from "./archive.ts";
+import type { ArchiveHackathon, ArchiveProject, ImportProvider } from "./archive";
 
 /**
  * How an imported record is allowed to appear.
