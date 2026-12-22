@@ -13,3 +13,9 @@ Append-only log of issues worked in this fork.
 - Branch: `feat/project-showcase`
 - Adds a filterable showcase for closed public hackathons, click-to-load demo videos, Open Graph share cards and an embeddable no-script widget.
 - Only fields the gallery already shows are read; nothing is requested from a video host before play.
+
+## #55 — Import: DoraHacks BUIDL import adapter
+
+- Branch: `feat/dorahacks-import`
+- Maps a DoraHacks hackathon/BUIDL export onto the shared archive shape, with tracks, bounties and public handles.
+- Imported records stay labelled as imported and not on-chain; recorded fixtures cover the mapping and the claim check.
